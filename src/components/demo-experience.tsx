@@ -7,6 +7,17 @@ import type {
   LearningStatus,
 } from "@/lib/types";
 
+type TeacherDecision = "accepted" | "check" | "held";
+
+const teacherDecisionOptions: Array<{
+  value: TeacherDecision;
+  label: string;
+}> = [
+  { value: "accepted", label: "근거 확인" },
+  { value: "check", label: "추가 확인" },
+  { value: "held", label: "판단 보류" },
+];
+
 const samples = [
   {
     id: "vietnam",
@@ -19,7 +30,7 @@ const samples = [
       "Bài 3. Tính:",
       "2/3 + 1/4 = 8/12 + 3/12",
       "= 11/12",
-      "tử số · mẫu số · quy đồng",
+      "tử số · mẫu số · quy đồng mẫu số",
     ],
   },
   {
@@ -80,17 +91,24 @@ export function DemoExperience() {
     "idle",
   );
   const [error, setError] = useState("");
+  const [teacherDecisions, setTeacherDecisions] = useState<
+    Record<string, TeacherDecision>
+  >({});
   const resultRef = useRef<HTMLDivElement>(null);
 
   const selectedSample = useMemo(
     () => samples.find((sample) => sample.id === selectedId) ?? samples[0],
     [selectedId],
   );
+  const reviewCount = Object.keys(teacherDecisions).length;
+  const reviewComplete =
+    analysis !== null && reviewCount === analysis.evidence.length;
 
   async function runDemo() {
     setState("loading");
     setError("");
     setAnalysis(null);
+    setTeacherDecisions({});
 
     try {
       const [response] = await Promise.all([
@@ -130,6 +148,7 @@ export function DemoExperience() {
     setAnalysis(null);
     setState("idle");
     setError("");
+    setTeacherDecisions({});
     document.getElementById("demo-start")?.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -187,6 +206,7 @@ export function DemoExperience() {
                     setSelectedId(sample.id);
                     setAnalysis(null);
                     setState("idle");
+                    setTeacherDecisions({});
                   }}
                   role="radio"
                   aria-checked={isSelected}
@@ -286,7 +306,11 @@ export function DemoExperience() {
                 {analysis.targetGradeBand} 기준과 연결한 결과입니다.
               </p>
             </div>
-            <span className="result-badge">교사 확인 전</span>
+            <span className="result-badge">
+              {reviewComplete
+                ? "교사 검토 완료"
+                : `교사 검토 ${reviewCount}/${analysis.evidence.length}`}
+            </span>
           </div>
 
           <div className="result-summary">
@@ -321,6 +345,10 @@ export function DemoExperience() {
               <div>
                 <p className="eyebrow">근거를 숨기지 않는 결과</p>
                 <h3 id="evidence-title">왜 그렇게 판단했는지 확인하세요</h3>
+                <p className="evidence-intro">
+                  임의의 백분율 대신 원문과 연결 근거를 보고 교사가 직접
+                  선택합니다.
+                </p>
               </div>
             </div>
 
@@ -332,11 +360,7 @@ export function DemoExperience() {
                 >
                   <div className="evidence-topline">
                     <span className="status-pill">{item.statusLabel}</span>
-                    <span className="confidence">
-                      {item.confidence === null
-                        ? "신뢰도 산정 안 함"
-                        : "근거 신뢰도 " + item.confidence + "%"}
-                    </span>
+                    <span className="evidence-basis">원문 근거 기반</span>
                   </div>
                   <h4>{item.topic}</h4>
                   <div className="evidence-grid">
@@ -361,8 +385,50 @@ export function DemoExperience() {
                       <p>{item.teacherCheck}</p>
                     </div>
                   </div>
+                  <fieldset className="teacher-review">
+                    <legend>교사 검토 선택</legend>
+                    <div className="teacher-review-options">
+                      {teacherDecisionOptions.map((option) => {
+                        const isSelected =
+                          teacherDecisions[item.id] === option.value;
+
+                        return (
+                          <button
+                            aria-pressed={isSelected}
+                            className={isSelected ? "is-selected" : ""}
+                            key={option.value}
+                            onClick={() =>
+                              setTeacherDecisions((current) => ({
+                                ...current,
+                                [item.id]: option.value,
+                              }))
+                            }
+                            type="button"
+                          >
+                            {option.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
                 </article>
               ))}
+            </div>
+            <div className="review-progress" aria-live="polite">
+              <div>
+                <strong>
+                  {reviewComplete
+                    ? "교사 검토가 완료되었습니다."
+                    : "각 근거를 확인해 교사의 판단을 남겨 주세요."}
+                </strong>
+                <p>
+                  선택 내용은 시연 중에만 유지되며 저장되거나 전송되지
+                  않습니다.
+                </p>
+              </div>
+              <span>
+                {reviewCount}/{analysis.evidence.length}
+              </span>
             </div>
           </section>
 
@@ -371,7 +437,11 @@ export function DemoExperience() {
               <span className="step-number">3</span>
               <div>
                 <p className="eyebrow">다시 가르치지 않는 첫 한 달</p>
-                <h3 id="plan-title">4주 연결학습 계획</h3>
+                <h3 id="plan-title">4주 연결학습 계획 초안</h3>
+                <p className="plan-disclaimer">
+                  AI가 제안한 초안이며, 실제 적용 전 교사가 위 검토 결과와
+                  학생의 수행을 반영해 조정합니다.
+                </p>
               </div>
             </div>
             <div className="week-grid">

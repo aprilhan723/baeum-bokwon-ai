@@ -3,6 +3,9 @@ import type { DemoAnalysis } from "@/lib/types";
 const koreanCurriculumSource =
   "https://ncic.go.kr/board/B0024.cs?act=read&bwrId=2021&m=10&pageIndex=3&pageUnit=15";
 
+const vietnameseMathCurriculumSource =
+  "https://moet.gov.vn/content/vanban/Lists/VBDT/Attachments/1559/2.%20Ch%C6%B0%C6%A1ng%20tr%C3%ACnh%20m%C3%B4n%20To%C3%A1n.pdf";
+
 export const demoAnalyses: Record<string, DemoAnalysis> = {
   vietnam: {
     sampleId: "vietnam",
@@ -25,7 +28,6 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         standardCode: "[6수01-08]",
         standardText:
           "분모가 다른 분수의 덧셈과 뺄셈의 계산 원리를 탐구하고 그 계산을 할 수 있다.",
-        confidence: 96,
         reason:
           "공통분모를 만들고 계산한 중간 과정과 답이 모두 확인됩니다.",
         teacherCheck:
@@ -43,7 +45,6 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         standardCode: "[6수01-07]",
         standardText:
           "분모가 다른 분수의 크기를 비교하고 그 방법을 설명할 수 있다.",
-        confidence: 93,
         reason:
           "단순 정답뿐 아니라 통분을 사용한 비교 근거가 남아 있습니다.",
         teacherCheck:
@@ -60,7 +61,6 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         standardCode: "교과 언어 브리지",
         standardText:
           "개념 수행은 확인됐지만 한국어 수업 참여에 필요한 핵심 용어 연결이 필요합니다.",
-        confidence: 89,
         reason:
           "풀이 능력과 별개로 한국어 용어를 사용한 흔적은 자료에서 확인되지 않습니다.",
         teacherCheck:
@@ -73,13 +73,12 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         statusLabel: "확인 활동 권장",
         sourceLabel: "수학 공책 2쪽 · 문장제",
         sourceText:
-          "Một bể có 3/5 lượng nước. Thêm 1/4 bể thì có bao nhiêu?",
+          "Một bể đang chứa lượng nước bằng 3/5 dung tích bể. Người ta đổ thêm lượng nước bằng 1/4 dung tích bể. Hỏi lượng nước trong bể lúc này bằng bao nhiêu phần dung tích bể?",
         translation:
-          "물통에 3/5만큼 물이 있고 1/4만큼 더 넣으면 얼마가 되는가?",
+          "물통에 전체 용량의 3/5만큼 물이 있고, 전체 용량의 1/4만큼을 더 넣었다. 현재 물은 전체 용량의 몇 분의 몇인가?",
         standardCode: "[6수01-08]",
         standardText:
           "분모가 다른 분수의 덧셈을 실제 문제 상황에 적용할 수 있는지 확인합니다.",
-        confidence: 68,
         reason:
           "계산 흔적은 있지만 문제 상황을 식으로 옮긴 근거가 한 건뿐입니다.",
         teacherCheck:
@@ -93,10 +92,9 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         sourceLabel: "제출 자료 전체",
         sourceText: "관련 학습 흔적 없음",
         translation: "자료가 없다는 사실은 학습하지 않았다는 뜻이 아닙니다.",
-        standardCode: "[6수03-08]",
+        standardCode: "[6수03-19]",
         standardText:
           "직육면체와 정육면체의 부피를 구하는 방법과 관련된 자료가 필요합니다.",
-        confidence: null,
         reason:
           "근거가 없으므로 AI가 학습 공백으로 추정하지 않습니다.",
         teacherCheck:
@@ -156,6 +154,10 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         href: koreanCurriculumSource,
       },
       {
+        label: "베트남 교육부 2018 수학과 교육과정 원문",
+        href: vietnameseMathCurriculumSource,
+      },
+      {
         label: "베트남 교육부 일반교육과정 시행규칙 32/2018",
         href: "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=146721",
       },
@@ -182,7 +184,6 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         standardCode: "[6수01-08]",
         standardText:
           "분모가 다른 분수의 덧셈과 뺄셈의 계산 원리를 탐구하고 그 계산을 할 수 있다.",
-        confidence: 97,
         reason:
           "통분 과정과 계산 결과가 모두 명확하고 유사 문제에서도 같은 전략을 사용했습니다.",
         teacherCheck: "대분수로 바꾸는 표현 방식만 한국 교과서와 연결해 주세요.",
@@ -198,7 +199,6 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         standardCode: "[6수01-12]",
         standardText:
           "분수와 소수의 관계를 이해하고 크기를 비교하며 그 방법을 설명할 수 있다.",
-        confidence: 95,
         reason: "표현을 변환하는 중간 과정이 확인됩니다.",
         teacherCheck:
           "0.4와 2/5처럼 다른 예를 학생이 그림으로 설명하게 해보세요.",
@@ -214,7 +214,6 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         standardCode: "교과 언어 브리지",
         standardText:
           "영어 개념어를 한국어 수학 수업에서 사용하는 표현과 연결합니다.",
-        confidence: 91,
         reason:
           "영어 용어 사용은 분명하지만 한국어 용어를 사용한 근거는 없습니다.",
         teacherCheck:
@@ -231,7 +230,6 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         standardCode: "[6수01-08]",
         standardText:
           "왜 통분하는지 계산 원리를 설명할 수 있는지 추가 확인이 필요합니다.",
-        confidence: 72,
         reason:
           "절차 수행은 확인되지만 단위분수 관점의 설명 근거가 충분하지 않습니다.",
         teacherCheck:
@@ -245,10 +243,9 @@ export const demoAnalyses: Record<string, DemoAnalysis> = {
         sourceLabel: "제출 자료 전체",
         sourceText: "No relevant evidence in the submitted pages.",
         translation: "제출된 자료에서 관련 근거를 찾지 못했습니다.",
-        standardCode: "[6수03-08]",
+        standardCode: "[6수03-19]",
         standardText:
           "직육면체와 정육면체의 부피를 구하는 방법과 관련된 자료가 필요합니다.",
-        confidence: null,
         reason:
           "자료 부재를 학습 결손으로 바꾸지 않는 것이 배움복원 원칙입니다.",
         teacherCheck:

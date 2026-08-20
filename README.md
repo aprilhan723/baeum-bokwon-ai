@@ -10,9 +10,13 @@
 
 - 로그인 없이 베트남어·영어 가상 샘플 2건 체험
 - 샘플 선택 → 근거 확인 → 교육과정 연결 → 4주 학습안
+- 각 근거에 교사가 `근거 확인·추가 확인·판단 보류`를 직접 선택
 - 실제 아동 개인정보 및 외부 AI API 미사용
 - 임의 파일의 실시간 분석은 제공하지 않음
 - 공식 학년 배치·학력 인정·능력 진단 도구가 아님
+
+근거의 강도를 설명할 때 출처가 불분명한 정밀 백분율을 사용하지 않습니다.
+대신 원문 풀이, 한국 성취기준, 판단 이유와 교사 검토 선택을 함께 보여줍니다.
 
 이 저장소의 현재 버전은 2026 AI 라이프 아이디어 챌린지 제출을 위한 샘플 기반 PoC입니다. 실제 서비스 단계에서는 다국어 OCR·교육과정 검색·교사 승인 절차를 포함한 근거 기반 AI 파이프라인으로 확장합니다.
 
@@ -54,8 +58,11 @@ src/
 
 - [NCIC 2022 개정 교육과정 초등 5~6학년군 성취수준](https://ncic.go.kr/board/B0024.cs?act=read&bwrId=2021&m=10&pageIndex=3&pageUnit=15)
 - [베트남 교육부 일반교육과정 시행규칙 32/2018](https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=146721)
+- [베트남 교육부 2018 수학과 교육과정 원문](https://moet.gov.vn/content/vanban/Lists/VBDT/Attachments/1559/2.%20Ch%C6%B0%C6%A1ng%20tr%C3%ACnh%20m%C3%B4n%20To%C3%A1n.pdf)
 - [필리핀 교육부 K to 12 Mathematics Grade 5](https://lrmds.deped.gov.ph/detail/15891)
 - [중앙다문화교육센터 이주배경학생 공식 통계](https://www.edu4mc.or.kr/guide/typeStat.html)
+
+항목별 대조 내용은 [검증 기록](docs/verification.md)에 정리했습니다.
 
 ## 개인정보 원칙
 

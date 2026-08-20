@@ -14,7 +14,6 @@ export type EvidenceItem = {
   translation: string;
   standardCode: string;
   standardText: string;
-  confidence: number | null;
   reason: string;
   teacherCheck: string;
 };

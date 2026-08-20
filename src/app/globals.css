@@ -1021,10 +1021,18 @@ a {
   font-weight: 900;
 }
 
-.confidence {
+.evidence-basis {
   color: var(--ink-soft);
   font-size: 11px;
   font-weight: 750;
+}
+
+.evidence-intro,
+.plan-disclaimer {
+  max-width: 720px;
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
 }
 
 .evidence-grid {
@@ -1075,6 +1083,81 @@ a {
 .reason-row p {
   margin: 5px 0 0;
   font-size: 12px;
+}
+
+.teacher-review {
+  margin: 20px 0 0;
+  padding: 16px;
+  border: 1px solid rgba(20, 37, 31, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.teacher-review legend {
+  padding: 0 6px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.teacher-review-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.teacher-review-options button {
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid #c9d2cd;
+  border-radius: 10px;
+  background: white;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.teacher-review-options button:hover,
+.teacher-review-options button.is-selected {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+
+.review-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 20px;
+  padding: 20px 22px;
+  border: 1px solid #b9cec5;
+  border-radius: 14px;
+  background: #edf5f1;
+}
+
+.review-progress strong {
+  font-size: 14px;
+}
+
+.review-progress p {
+  margin: 3px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.review-progress > span {
+  display: grid;
+  min-width: 52px;
+  min-height: 52px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-size: 13px;
+  font-weight: 900;
 }
 
 .week-grid {
@@ -1481,7 +1564,8 @@ footer {
 
   .result-header,
   .evidence-topline,
-  .result-actions {
+  .result-actions,
+  .review-progress {
     align-items: flex-start;
     flex-direction: column;
   }

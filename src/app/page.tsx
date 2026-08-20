@@ -108,7 +108,7 @@ export default function Home() {
                   <strong>분수의 덧셈</strong>
                   <p>풀이 과정에서 학습 근거 확인</p>
                 </div>
-                <b>96%</b>
+                <b>근거 충분</b>
               </div>
               <div className="map-item map-bridge">
                 <span className="map-icon" aria-hidden="true">↔</span>
@@ -128,9 +128,9 @@ export default function Home() {
               </div>
             </div>
             <div className="visual-footer">
-              <span>AI 판단</span>
-              <div className="connector" />
               <span>원본 근거</span>
+              <div className="connector" />
+              <span>AI 연결안</span>
               <div className="connector" />
               <span>교사 확인</span>
             </div>
